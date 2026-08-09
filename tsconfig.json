@@ -1,0 +1,72 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        // ----- Language / runtime target -----
+        // ES2022: top-level await, class fields, native error cause (Error options),
+        // native Object.hasOwn. Required for modern React 19 / Next 16 / Node 20+.
+        "target": "ES2022",
+        "lib": ["dom", "dom.iterable", "esnext"],
+
+        // ----- Strict type safety (beyond `strict`) -----
+        // Each flag listed individually so future contributors know exactly
+        // what is on. Keep `strict: true` for the umbrella bundle.
+        "strict": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "useUnknownInCatchVariables": true,
+        "forceConsistentCasingInFileNames": true,
+        // "noImplicitReturns": true, // opt-in: surface async try/catch helpers
+                                  // whose catch branch is missing an explicit return.
+                                  // Tracked separately.
+        // Catch `arr[i]` / `record[k]` returning `undefined` — opt-in once the
+        // codebase is audited (touches antd/shadcn and most container code).
+        // "noUncheckedIndexedAccess": true,
+        // Distinguish `prop?: T` from `prop: T | undefined` — opt-in after
+        // a sweep (breaks antd `prop={undefined}` patterns).
+        // "exactOptionalPropertyTypes": true,
+        // Force `import type` for type-only imports — opt-in after `import type` refactor.
+        // "verbatimModuleSyntax": true,
+
+        // ----- Module / interop -----
+        "allowJs": true,
+        "skipLibCheck": true,
+        "noEmit": true,
+        "esModuleInterop": true,
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+
+        // ----- JSX -----
+        "jsx": "react-jsx",
+
+        // ----- Build hygiene -----
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "incremental": true,
+        "tsBuildInfoFile": "./node_modules/.cache/tsc/tsconfig.tsbuildinfo",
+
+        // ----- Path alias (must mirror eslint `import/internal-regex`) -----
+        "paths": {
+            "@/*": ["./src/*"]
+        },
+
+        // ----- Next.js plugin -----
+        "plugins": [{ "name": "next" }]
+    },
+    "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", "**/*.mts"],
+    "exclude": [
+        "node_modules",
+        ".next",
+        "_archive",
+        // Tooling / vendored — same set the ESLint config ignores so the two stay in sync.
+        ".claude",
+        ".github",
+        ".husky",
+        ".impeccable",
+        ".vexp",
+        "public",
+        "scripts",
+        "tasks"
+    ]
+}

@@ -1,0 +1,469 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Gnezdo brand theme (deep-moss / cream / gold) — HSL space-separated triplets.
+   No .dark override is shipped: no consumer in src/ toggles the .dark class
+   today, and a literal mirror of :root would create a false contract. A real
+   dark palette is a separate, future track. */
+:root {
+    --radius: 0.5rem;
+
+    --background: 38 38% 95%;
+    /* cream #F7F4EE */
+    --foreground: 120 14% 20%;
+    /* deep moss */
+    --border: 110 30% 88%;
+    /* light sage */
+    --input: 110 30% 88%;
+    --ring: 120 14% 42%;
+
+    --card: 0 0% 100%;
+    /* white */
+    --card-foreground: 120 14% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 14% 20%;
+
+    --primary: 120 14% 20%;
+    /* deep moss #2B3A2B */
+    --primary-foreground: 38 38% 95%;
+    /* cream */
+
+    --secondary: 120 14% 42%;
+    /* forest green #5C7A5C */
+    --secondary-foreground: 38 38% 95%;
+
+    --muted: 110 30% 88%;
+    /* light sage */
+    --muted-foreground: 120 8% 40%;
+
+    --accent: 110 22% 75%;
+    --accent-foreground: 120 14% 20%;
+
+    --destructive: 0 44% 44%;
+    /* red */
+    --destructive-foreground: 38 38% 95%;
+
+    /* Honey Gold — canonical brand CTA accent (DESIGN.md §2).
+       Canonical HEX #D9A65A → HSL 38° 64% 60%.
+       Toasted Gold on hover (DESIGN.md "Honey Gold hover/active state"). */
+    --cta: 38 64% 60%;
+    --cta-foreground: 120 14% 15%;
+    --cta-hover: 30 47% 44%;
+
+    --chart-1: 120 14% 42%;
+    /* forest */
+    --chart-2: 110 22% 75%;
+    /* sage */
+    --chart-3: 40 47% 60%;
+    /* gold */
+    --chart-4: 0 44% 44%;
+    /* red */
+    --chart-5: 120 14% 62%;
+    /* light green */
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 120 14% 20%;
+    --sidebar-border: 110 30% 88%;
+    --sidebar-primary: 120 14% 20%;
+    --sidebar-primary-foreground: 38 38% 95%;
+    --sidebar-accent: 110 30% 92%;
+    --sidebar-accent-foreground: 120 14% 20%;
+    --sidebar-ring: 120 14% 42%;
+
+    /* Top bar height — the global app top bar pinned at the top of the
+       authenticated layout. Forms, dialogs, and any sticky sub-header
+       under it read this token instead of duplicating the literal. Keep
+       in sync with the top bar's actual rendered height. */
+    --topbar-h: 3.5rem;
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    --font-sans: var(--font-onest);
+
+    /* Elevation tokens — see DESIGN.md §4 "Shadow Vocabulary."
+     * Hover Lift is the brand-tinted sibling to Resting Lift: deeper blur,
+     * Forest-tinted (not neutral black) to keep elevation on-brand. Used
+     * by the PropertyCard hover state and any other primary surface that
+     * announces itself as interactive on hover. */
+    --shadow-hover-lift: 0 8px 24px -12px rgba(43, 58, 43, 0.18);
+
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-destructive: hsl(var(--destructive));
+    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-cta: hsl(var(--cta));
+    --color-cta-foreground: hsl(var(--cta-foreground));
+    --color-cta-hover: hsl(var(--cta-hover));
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-ring: hsl(var(--ring));
+    --color-chart-1: hsl(var(--chart-1));
+    --color-chart-2: hsl(var(--chart-2));
+    --color-chart-3: hsl(var(--chart-3));
+    --color-chart-4: hsl(var(--chart-4));
+    --color-chart-5: hsl(var(--chart-5));
+    --color-sidebar: hsl(var(--sidebar));
+    --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+    --color-sidebar-primary: hsl(var(--sidebar-primary));
+    --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+    --color-sidebar-accent: hsl(var(--sidebar-accent));
+    --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+    --color-sidebar-border: hsl(var(--sidebar-border));
+    --color-sidebar-ring: hsl(var(--sidebar-ring));
+    --topbar-h: var(--topbar-h);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans;
+    }
+
+    /* Property form pages: shrink the document to the form's height so
+     * the page ends at the form's bottom. Without this, the body's
+     * `min-h-full` + the sidebar wrapper's `min-h-svh` force the body
+     * to be 100dvh, and the form's content (which is shorter than the
+     * viewport on mobile) leaves a visible Linen gap below the last
+     * section. `:has()` scopes the override to pages that render a
+     * `.property-form-page` element. Below the form, the browser's
+     * default background shows. */
+    body:has(.property-form-page) {
+        min-height: auto;
+    }
+
+    html:has(.property-form-page) {
+        height: auto;
+    }
+
+    body:has(.property-form-page) .group\/sidebar-wrapper {
+        min-height: 0;
+    }
+}
+
+/* On mobile we keep form-control text at 14px so it matches the
+ * desktop density (selected dropdown values and input text read the
+ * same as their label/chip neighbours — at 16px they felt oversized).
+ * Real inputs (`<input>`, `<textarea>`, cmdk) re-bump to 16px on focus
+ * so Safari iOS does not auto-zoom the viewport when the user taps
+ * them. Safari zooms whenever the focused input's computed font-size
+ * drops below 16px; the 16px focus bump keeps autofocus behaviour
+ * while suppressing the zoom. Buttons (`<SelectTrigger>`,
+ * `<form-control>`) skip the focus bump because Safari only zooms
+ * for keyboard-receivable controls; they render at 14px on mobile
+ * without zoom risk. */
+@media (max-width: 767px) {
+
+    input[data-slot='input'],
+    textarea[data-slot='textarea'],
+    button[data-slot='select-trigger'],
+    button[data-slot='form-control'],
+    input[cmdk-input] {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    input[data-slot='input']:focus,
+    textarea[data-slot='textarea']:focus,
+    input[cmdk-input]:focus {
+        font-size: 14px !important;
+    }
+}
+
+
+
+@layer utilities {
+    /* ─── Auth animations ────────────────────────────────────────────────────
+       All transforms are GPU-accelerated (opacity, translate, scale) and all
+       durations sit in the 150–500ms "purposeful motion" band from the
+       ui-ux-pro-max guidelines. `motion-safe:` prefix lets the prefers-
+       reduced-motion media query disable animation system-wide for users
+       who opt out. Animations are designed to fade in, not slide from
+       off-screen, so reduced-motion users land at the same final state. */
+
+    @keyframes auth-fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes auth-fade-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes auth-image-reveal {
+        from {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes auth-slide-down {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes auth-press {
+
+        /*
+         * Two-stage press: a snappy down (first ~30% of the duration to
+         * scale(0.97)) followed by a gentle release back to 1.0. The
+         * concierge-key-handoff feel — the user knows the press landed,
+         * then the button settles. 200ms total, ease-out-quart so the
+         * release is smoother than the down.
+         */
+        0% {
+            transform: scale(1);
+        }
+
+        30% {
+            transform: scale(0.97);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .animate-auth-fade-up {
+        animation: auth-fade-up 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .animate-auth-fade-in {
+        animation: auth-fade-in 500ms ease-out both;
+    }
+
+    .animate-auth-image-reveal {
+        animation: auth-image-reveal 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    .animate-auth-slide-down {
+        animation: auth-slide-down 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .animate-auth-press:active {
+        animation: auth-press 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ─── Channex deep-link hint pulse ───────────────────────────────────
+       Used by the `/channex?propertyId=<id>&action=openConfig` deep-link
+       from the rates page "Open Channex" CTA. When the operator lands on
+       the channex list, the matching "Open config" button is expanded,
+       scrolled into view, briefly focused, and pulsed with this ring
+       animation so the operator knows exactly which button to click
+       next. 4 s total (2 cycles of 2 s), opacity + box-shadow only —
+       no transforms, so the button doesn't shift out from under the
+       cursor. `motion-reduce:animate-none` is handled via the
+       `motion-safe:` gate in the per-class block below. */
+    @keyframes channex-hint-pulse {
+        0% {
+            box-shadow: 0 0 0 0 hsl(var(--ring) / 0.55);
+        }
+
+        50% {
+            box-shadow: 0 0 0 6px hsl(var(--ring) / 0);
+        }
+
+        100% {
+            box-shadow: 0 0 0 0 hsl(var(--ring) / 0);
+        }
+    }
+
+    .channex-hint-pulse {
+        animation: channex-hint-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) 2;
+    }
+
+    /* Spotlight treatment for the deep-link hint on the channex list
+       table. The page-wide dark backdrop is rendered as a sibling
+       `position: fixed` div in `UserPropertiesTable` (class
+       `channex-hint-backdrop`) — see below for the
+       `bg-foreground/65` Tailwind utility it composes with. This
+       rule lifts the spotlight row ABOVE that overlay via
+       `z-index: 50` so the matching row + its action button stay
+       fully visible while everything else on the page (header,
+       pagination, sidebar, other rows, owner rows) is dimmed by
+       the backdrop sitting between them and the operator. The
+       accent ring + soft drop shadow frame the row so the
+       operator's eye lands on it instantly. The pulse class on
+       the button itself still runs (it composes with the
+       spotlight ring). All classes flip off together when the
+       4 s window in `UserPropertiesTable` closes. */
+    .channex-hint-spotlight {
+        position: relative;
+        z-index: 50;
+        background-color: hsl(var(--card));
+        box-shadow:
+            inset 0 0 0 1px hsl(var(--ring) / 0.45),
+            0 1px 2px hsl(var(--foreground) / 0.06);
+    }
+
+    /* Stagger delays — used to reveal form fields one after another. */
+    .auth-delay-0 {
+        animation-delay: 0ms;
+    }
+
+    .auth-delay-50 {
+        animation-delay: 50ms;
+    }
+
+    .auth-delay-100 {
+        animation-delay: 100ms;
+    }
+
+    .auth-delay-150 {
+        animation-delay: 150ms;
+    }
+
+    .auth-delay-200 {
+        animation-delay: 200ms;
+    }
+
+    .auth-delay-250 {
+        animation-delay: 250ms;
+    }
+
+    .auth-delay-300 {
+        animation-delay: 300ms;
+    }
+
+    .auth-delay-350 {
+        animation-delay: 350ms;
+    }
+
+    .auth-delay-400 {
+        animation-delay: 400ms;
+    }
+
+    .auth-delay-500 {
+        animation-delay: 500ms;
+    }
+
+    .auth-delay-600 {
+        animation-delay: 600ms;
+    }
+
+    .auth-delay-700 {
+        animation-delay: 700ms;
+    }
+
+    /* Disable every auth animation + transition when the user opts out. */
+    @media (prefers-reduced-motion: reduce) {
+
+        .animate-auth-fade-up,
+        .animate-auth-fade-in,
+        .animate-auth-image-reveal,
+        .animate-auth-slide-down,
+        .animate-auth-press,
+        .channex-hint-pulse {
+            animation: none !important;
+        }
+
+        /* Keep the spotlight row visible even when motion is
+           reduced — the spotlight affordance is informational,
+           not decorative. The pulse animation is already cancelled
+           above. The backdrop is informational too, so it stays
+           (no opacity transition to cancel). */
+        .channex-hint-spotlight {
+            transition: none !important;
+        }
+    }
+
+    /* Global motion-reduce override. Tames any future surface-leak animation
+       or transition the auth-specific list above doesn't cover. Coexists with
+       the per-class `motion-reduce:animate-none` utilities (e.g. on Skeleton). */
+    @media (prefers-reduced-motion: reduce) {
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+button {
+    cursor: pointer;
+}
+
+/* @media (max-width: 767px) {
+    button {
+        height: 36px !important;
+        min-height: 36px !important;
+    }
+} */
+
+/* iOS 26 Liquid Glass — specular inner highlight for the floating bottom
+   navigation capsule. Scoped to a single class so it never bleeds into
+   other surfaces; no global `--blur-*` / `--surface-glass` token is added.
+   Layered via `::before` so the 1px gradient sits inside the rounded
+   border without growing the capsule's hit-box. The `mask-composite`
+   trick punches the gradient out of a content-box-sized rectangle,
+   yielding a thin highlight ring. `#fff` is intentional in the mask
+   layers: modern luminance-based masks need a white channel to mark
+   the visible region (Paper White is on the brand palette). */
+.liquid-glass-nav::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.65) 0%, rgb(255 255 255 / 0) 45%, rgb(255 255 255 / 0) 100%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+}
